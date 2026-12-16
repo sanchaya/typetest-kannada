@@ -25,6 +25,7 @@
   --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   --card-shadow-hover: 0 8px 30px rgba(67, 97, 238, 0.15);
+  --ui: "Anek Kannada", sans-serif;
   --mono: "Anek Kannada", "DM Mono", monospace;
   --serif: "Anek Kannada", "Playfair Display", serif;
   --fs-xs: 10px;
@@ -63,8 +64,9 @@ body {
   overflow: hidden;
   display: grid;
   grid-template-columns: 280px 1fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--ui);
 }
 
 /* ── HEADER ──────────────────────────────────────────────── */
@@ -81,8 +83,10 @@ header {
 
 .header-brand {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .header-logo-link {
@@ -97,35 +101,31 @@ header {
 }
 
 .header-logo {
-  height: 28px;
+  height: 22px;
   width: auto;
 }
 
 .header-text {
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  align-items: baseline;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .wordmark {
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-color1);
   letter-spacing: -0.01em;
-}
-
-.tagline {
-  font-size: 9px;
-  color: var(--span-color);
-  letter-spacing: 0.02em;
 }
 
 .header-right {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
+  min-width: 0;
 }
 
 .font-badge {
@@ -755,15 +755,17 @@ main {
 /* ── STATUS BAR ──────────────────────────────────────────── */
 
 .status-bar {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--border-color);
-  padding: 8px 24px;
+  flex: 1;
+  min-width: 0;
   display: flex;
-  gap: 24px;
+  gap: 12px;
   align-items: center;
-  background: var(--text-background);
-  font-size: var(--fs-xs);
+  font-size: 9px;
   color: var(--span-color);
+}
+
+.status-item {
+  white-space: nowrap;
 }
 
 .status-item span {
@@ -1221,6 +1223,14 @@ main {
     gap: 8px;
   }
 
+  .header-right {
+    gap: 8px;
+  }
+
+  .status-bar {
+    gap: 8px;
+  }
+
   aside {
     position: fixed;
     top: 0;
@@ -1389,6 +1399,20 @@ main {
   }
 }
 
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  .header-brand {
+    flex: 1;
+  }
+
+  .header-right {
+    flex: 1 1 100%;
+  }
+}
+
 @media (max-width: 480px) {
   header {
     flex-direction: row;
@@ -1405,25 +1429,29 @@ main {
 
   .header-brand {
     flex: 1;
-    gap: 6px;
-  }
-
-  .header-text {
-    line-height: 1.1;
+    min-width: 0;
+    gap: 5px;
   }
 
   .wordmark {
-    font-size: 13px;
-  }
-
-  .tagline {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .header-right {
     width: auto;
+    flex: 1 1 100%;
     justify-content: flex-end;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .status-bar {
+    flex: 1 1 100%;
+    order: 2;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    font-size: 9px;
   }
 
   #font-name-display {
@@ -1436,7 +1464,7 @@ main {
   }
 
   .header-logo {
-    height: 24px;
+    height: 20px;
   }
 
   aside {
@@ -1533,13 +1561,6 @@ main {
 
   .decompose-part-char {
     font-size: 22px;
-  }
-
-  .status-bar {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 6px 10px;
-    font-size: 10px;
   }
 
   .status-item span {
@@ -3395,7 +3416,6 @@ body.flow-active .tab-btn[data-persona="all"].persona-visible {
   body.flow-active .flow-brand,
   body.flow-active .tab-nav,
   body.flow-active .export-bar,
-  body.flow-active .status-bar,
   body.flow-active .flow-bar { display: none !important; }
 
   body.flow-active {

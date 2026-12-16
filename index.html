@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" href="img/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/app-icon-light.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="typetest-kannada.css">
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@latest/dist/opentype.min.js"></script>
 </head>
@@ -49,10 +50,16 @@
     </a>
     <div class="header-text">
       <div class="wordmark">ಟೈಪ್‌ಟೆಸ್ಟ್-ಕನ್ನಡ</div>
-      <div class="tagline">Fonts Sanchaya · Kannada Font Inspector</div>
     </div>
   </div>
   <div class="header-right">
+    <div class="status-bar">
+      <div class="status-item">size · ಗಾತ್ರ <span id="st-size">—</span></div>
+      <div class="status-item">leading · ಲೀಡಿಂಗ್ <span id="st-lh">—</span></div>
+      <div class="status-item">tracking · ಟ್ರ್ಯಾಕಿಂಗ್ <span id="st-ls">—</span></div>
+      <div class="status-item">ligatures · ಲಿಗೇಚರ್ಸ್ <span id="st-lig">on</span></div>
+      <div class="status-item" style="margin-left:auto;" id="st-font">—</div>
+    </div>
     <div class="font-badge">
       <div class="dot" id="live-dot"></div>
       <div id="font-name-display">No font loaded</div>
@@ -1605,15 +1612,6 @@
   </div>
 
 </main>
-
-<!-- STATUS BAR -->
-<div class="status-bar">
-  <div class="status-item">size · ಗಾತ್ರ <span id="st-size">—</span></div>
-  <div class="status-item">leading · ಲೀಡಿಂಗ್ <span id="st-lh">—</span></div>
-  <div class="status-item">tracking · ಟ್ರ್ಯಾಕಿಂಗ್ <span id="st-ls">—</span></div>
-  <div class="status-item">ligatures · ಲಿಗೇಚರ್ಸ್ <span id="st-lig">on</span></div>
-  <div class="status-item" style="margin-left:auto;" id="st-font">—</div>
-</div>
 
 <!-- WALKTHROUGH TOUR -->
 <div class="tour-overlay" id="tour-overlay" role="dialog" aria-modal="true" aria-label="Portal walkthrough · ಪೋರ್ಟಲ್ ವಾಕ್‌ಥ್ರು" hidden>
